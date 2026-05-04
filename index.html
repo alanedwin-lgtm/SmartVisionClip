@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,563 +7,228 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
     :root {
-      --navy: #0a1628;
-      --blue: #1a56db;
-      --electric: #38bdf8;
-      --cyan: #06b6d4;
-      --accent: #f0f9ff;
-      --white: #ffffff;
-      --green: #22d3ee;
-      --yellow: #fbbf24;
-      --gradient: linear-gradient(135deg, #0a1628 0%, #0f2d5e 50%, #1a3a6e 100%);
-      --glass: rgba(255,255,255,0.06);
-      --glow: 0 0 40px rgba(56,189,248,0.3);
+      --navy: #000000;
+      --bg-deep: #02040a;
+      --blue: #167bff;
+      --electric: #22d3ff;
+      --cyan: #00aef0;
+      --white: #f5f7fb;
+      --text-muted: rgba(245, 247, 251, 0.68);
+      --glass: rgba(34, 211, 255, 0.04);
+      --border: rgba(34, 211, 255, 0.18);
+      --glow: 0 0 24px rgba(34, 211, 255, 0.28);
+      --glow-blue: 0 0 28px rgba(22, 123, 255, 0.42);
+      --gradient: radial-gradient(circle at top, #07111f 0%, #02040a 45%, #000000 100%);
     }
- 
+
     html { scroll-behavior: smooth; }
- 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--navy);
-      color: var(--white);
-      overflow-x: hidden;
-    }
- 
-    /* ─── ANIMATED BACKGROUND ─── */
-    .bg-canvas {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: var(--gradient);
-      overflow: hidden;
-    }
+
+    body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+    /* BG */
+    .bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--gradient); overflow: hidden; }
     .bg-canvas::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,86,219,0.25) 0%, transparent 60%),
-                  radial-gradient(ellipse 60% 50% at 80% 80%, rgba(6,182,212,0.2) 0%, transparent 60%);
-      animation: pulse-bg 8s ease-in-out infinite alternate;
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 18%, rgba(22,123,255,0.16) 0%, transparent 42%),
+                  radial-gradient(circle at 82% 78%, rgba(34,211,255,0.08) 0%, transparent 40%);
+      animation: pulse-bg 10s ease-in-out infinite alternate;
     }
-    @keyframes pulse-bg { from { opacity: 0.6; } to { opacity: 1; } }
- 
+    @keyframes pulse-bg { from { opacity: 0.5; } to { opacity: 1; } }
+
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.25;
+      position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.1;
       animation: float 12s ease-in-out infinite;
     }
-    .orb-1 { width: 500px; height: 500px; background: #1a56db; top: -150px; left: -100px; animation-delay: 0s; }
-    .orb-2 { width: 400px; height: 400px; background: #06b6d4; bottom: 10%; right: -100px; animation-delay: -4s; }
-    .orb-3 { width: 300px; height: 300px; background: #38bdf8; top: 50%; left: 40%; animation-delay: -8s; }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-40px) scale(1.05); }
-    }
- 
-    /* Grid overlay */
+    .orb-1 { width: 700px; height: 700px; background: #0f57ff; top: -250px; left: -180px; }
+    .orb-2 { width: 500px; height: 500px; background: #00aef0; bottom: 5%; right: -180px; }
+    .orb-3 { width: 400px; height: 400px; background: #167bff; top: 50%; left: 40%; opacity: 0.06; }
+    @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-40px) scale(1.05); } }
+
     .grid-overlay {
       position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(34,211,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(34,211,255,0.03) 1px, transparent 1px);
       background-size: 60px 60px;
     }
- 
-    /* ─── WRAPPER ─── */
+
     .wrapper { position: relative; z-index: 1; }
- 
-    /* ─── NAVBAR ─── */
+
+    /* NAV */
     nav {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.5rem 5%;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      backdrop-filter: blur(10px);
-      background: rgba(10,22,40,0.6);
+      padding: 1.5rem 5%; border-bottom: 1px solid rgba(34,211,255,0.12);
+      backdrop-filter: blur(16px); background: rgba(0,0,0,0.92);
       position: sticky; top: 0; z-index: 100;
     }
     .logo {
       font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.5px; color: #f5f7fb; text-shadow: 0 0 12px rgba(34,211,255,0.12);
     }
     .logo span { color: var(--electric); }
     .badge {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      padding: 0.4rem 1rem; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 500; letter-spacing: 1px;
-      text-transform: uppercase;
-      box-shadow: var(--glow);
+      background: linear-gradient(135deg, #0a1020, #07172a); padding: 0.4rem 1rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      border: 1px solid rgba(34,211,255,0.22); box-shadow: var(--glow); color: var(--electric);
     }
- 
-    /* ─── HERO ─── */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      padding: 6rem 5% 4rem;
-      gap: 4rem;
-      flex-wrap: wrap;
-    }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 6rem 5% 4rem; gap: 4rem; flex-wrap: wrap; }
     .hero-text { flex: 1; min-width: 280px; animation: fadeUp 0.8s ease both; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
- 
+
     .tag-line {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--glass); border: 1px solid rgba(56,189,248,0.3);
-      border-radius: 999px; padding: 0.4rem 1rem; font-size: 0.8rem;
-      color: var(--electric); letter-spacing: 1px; text-transform: uppercase;
-      margin-bottom: 1.5rem;
+      display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(34,211,255,0.06);
+      border: 1px solid rgba(34,211,255,0.22); border-radius: 999px; padding: 0.4rem 1rem;
+      font-size: 0.8rem; color: var(--electric); letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 1.5rem; box-shadow: 0 0 20px rgba(34,211,255,0.08);
     }
     .tag-line span { width: 8px; height: 8px; border-radius: 50%; background: var(--electric); display: block; animation: blink 1.5s ease-in-out infinite; }
     @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
- 
-    h1 {
-      font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 800; line-height: 1.05; letter-spacing: -2px;
-      margin-bottom: 1.5rem;
-    }
-    h1 em { font-style: normal; color: var(--electric); }
- 
-    .sub {
-      font-size: 1.1rem; color: rgba(255,255,255,0.65); line-height: 1.7;
-      max-width: 480px; margin-bottom: 2.5rem;
-    }
- 
+
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 1.5rem; color: #f5f7fb; }
+    h1 em { font-style: normal; color: var(--electric); text-shadow: 0 0 14px rgba(34,211,255,0.35); }
+
+    .sub { font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; max-width: 480px; margin-bottom: 2.5rem; }
+
     .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
     .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff; padding: 0.85rem 2rem; border-radius: 999px;
-      font-weight: 600; font-size: 0.95rem; text-decoration: none;
-      box-shadow: 0 8px 30px rgba(26,86,219,0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: inline-block;
+      background: linear-gradient(135deg, #167bff, #22d3ff); color: #fff; padding: 0.85rem 2rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none; box-shadow: 0 8px 30px rgba(22,123,255,0.38); transition: transform 0.2s, box-shadow 0.2s; display: inline-block;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,86,219,0.6); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(22,123,255,0.58); }
     .btn-ghost {
-      border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8);
-      padding: 0.85rem 2rem; border-radius: 999px; font-weight: 500;
-      text-decoration: none; font-size: 0.95rem; transition: border-color 0.2s;
+      border: 1px solid rgba(255,255,255,0.16); color: rgba(245,247,251,0.80); padding: 0.85rem 2rem;
+      border-radius: 999px; font-weight: 500; text-decoration: none; font-size: 0.95rem; transition: border-color 0.2s;
     }
     .btn-ghost:hover { border-color: var(--electric); color: var(--electric); }
- 
-    /* ─── HERO POSTER CARD ─── */
-    .hero-visual {
-      flex: 1; min-width: 280px; max-width: 440px;
-      animation: fadeUp 0.8s 0.2s ease both;
-      position: relative;
-    }
+
+    /* HERO POSTER */
+    .hero-visual { flex: 1; min-width: 280px; max-width: 440px; animation: fadeUp 0.8s 0.2s ease both; position: relative; }
     .poster-card {
-      background: linear-gradient(145deg, #0f2752, #0a1e45);
-      border: 1px solid rgba(56,189,248,0.25);
-      border-radius: 24px; padding: 2rem;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.5), var(--glow);
+      background: linear-gradient(180deg, #05070c 0%, #000000 100%); border: 1px solid rgba(34,211,255,0.24);
+      border-radius: 24px; padding: 2rem; box-shadow: 0 30px 80px rgba(0,0,0,0.9), 0 0 40px rgba(34,211,255,0.10), inset 0 1px 0 rgba(255,255,255,0.03);
       position: relative; overflow: hidden;
     }
     .poster-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--blue), var(--electric), var(--cyan));
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #167bff, #22d3ff, #00aef0);
     }
-    .poster-top {
-      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
-    }
-    .eye-logo {
-      width: 60px; height: 60px;
-      background: linear-gradient(135deg, #1a56db, #06b6d4);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.8rem;
-      box-shadow: 0 0 20px rgba(6,182,212,0.5);
-    }
+    .poster-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .eye-logo { width: 60px; height: 60px; background: linear-gradient(135deg, #167bff, #22d3ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 0 20px rgba(34,211,255,0.3); }
     .poster-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; }
     .poster-title span { color: var(--electric); }
     .poster-tagline { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; margin-top: 0.2rem; }
- 
-    .alert-box {
-      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3);
-      border-radius: 12px; padding: 1rem; margin: 1rem 0;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .alert-icon { font-size: 1.5rem; flex-shrink: 0; }
-    .alert-text { font-size: 0.85rem; line-height: 1.5; }
-    .alert-text strong { color: var(--electric); display: block; }
- 
-    .feature-pills {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem;
-    }
-    .pill {
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.75rem;
-      color: rgba(255,255,255,0.7);
-    }
- 
-    .built-badge {
-      position: absolute; top: 1.2rem; right: 1.2rem;
-      background: linear-gradient(135deg, #0f2d5e, #1a3a6e);
-      border: 1px solid rgba(56,189,248,0.3);
-      border-radius: 10px; padding: 0.5rem 0.75rem;
-      font-size: 0.65rem; text-align: right; line-height: 1.4;
-      color: rgba(255,255,255,0.7);
-    }
-    .built-badge strong { color: var(--electric); display: block; }
- 
-    /* ─── FEATURES ─── */
+    .alert-box { background: rgba(34,211,255,0.08); border: 1px solid rgba(34,211,255,0.2); border-radius: 12px; padding: 1rem; margin: 1rem 0; display: flex; align-items: center; gap: 0.75rem; }
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+    .pill { background: rgba(255,255,255,0.05); border: 1px solid rgba(34,211,255,0.10); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.75rem; color: rgba(245,247,251,0.72); }
+
+    /* FEATURES */
     .section { padding: 6rem 5%; }
-    .section-label {
-      font-family: 'Syne', sans-serif; font-size: 0.75rem;
-      letter-spacing: 3px; text-transform: uppercase;
-      color: var(--electric); margin-bottom: 0.75rem;
-    }
-    .section-title {
-      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem;
-    }
-    .section-sub { color: rgba(255,255,255,0.6); max-width: 500px; line-height: 1.7; margin-bottom: 3.5rem; }
- 
+    .section-label { font-family: 'Syne', sans-serif; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--electric); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+    .section-sub { color: var(--text-muted); max-width: 500px; line-height: 1.7; margin-bottom: 3.5rem; }
+
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
     .feature-card {
-      background: var(--glass);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px; padding: 1.75rem;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      background: rgba(34,211,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; padding: 1.75rem; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
       position: relative; overflow: hidden;
     }
-    .feature-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56,189,248,0.35);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 20px rgba(56,189,248,0.1);
-    }
-    .feature-card::before {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--electric), transparent);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .feature-card:hover::before { opacity: 1; }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(34,211,255,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.35), 0 0 20px rgba(34,211,255,0.08); }
     .feat-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(26,86,219,0.4), rgba(6,182,212,0.4));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; margin-bottom: 1.2rem;
-      border: 1px solid rgba(56,189,248,0.2);
+      width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, rgba(22,123,255,0.30), rgba(34,211,255,0.20));
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem;
+      border: 1px solid rgba(34,211,255,0.18); box-shadow: 0 0 18px rgba(34,211,255,0.08);
     }
     .feat-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
-    .feat-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
- 
-    /* ─── HOW IT WORKS ─── */
+    .feat-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* HOW IT WORKS & STORY */
     .how-section { padding: 6rem 5%; }
     .steps { display: flex; flex-direction: column; gap: 0; max-width: 700px; }
-    .step {
-      display: flex; gap: 2rem; align-items: flex-start;
-      padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-      animation: fadeUp 0.6s ease both;
-    }
-    .step:last-child { border-bottom: none; }
-    .step-num {
-      font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
-      color: var(--electric); opacity: 0.15; min-width: 60px; line-height: 1;
-    }
-    .step-body { flex: 1; }
+    .step { display: flex; gap: 2rem; align-items: flex-start; padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .step-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--electric); opacity: 0.2; min-width: 60px; line-height: 1; }
     .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; }
-    .step-desc { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
- 
-    /* ─── OUR STORY ─── */
+    .step-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
     .story-section {
       margin: 0 5% 6rem; border-radius: 28px;
-      background: linear-gradient(135deg, rgba(26,86,219,0.15), rgba(6,182,212,0.1));
-      border: 1px solid rgba(56,189,248,0.2);
-      padding: 3.5rem; position: relative; overflow: hidden;
-    }
-    .story-section::before {
-      content: '✦'; font-size: 200px; opacity: 0.03;
-      position: absolute; right: 2rem; top: -2rem; line-height: 1;
-      color: var(--electric);
+      background: linear-gradient(135deg, rgba(22,123,255,0.10), rgba(34,211,255,0.04));
+      border: 1px solid rgba(34,211,255,0.16); padding: 3.5rem; position: relative; overflow: hidden;
     }
     .story-inner { max-width: 600px; }
-    .story-section .section-label { margin-bottom: 0.5rem; }
     .story-section h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.5px; }
-    .story-section p { color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 0.75rem; font-size: 0.95rem; }
-    .story-meta {
-      display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem;
-      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .meta-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
-    .meta-icon { font-size: 1.1rem; }
- 
-    /* ─── EMAIL SUBSCRIBE ─── */
-    .subscribe-section {
-      padding: 6rem 5%; text-align: center;
-    }
-    .subscribe-section h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1rem; letter-spacing: -1px; }
-    .subscribe-section p { color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; font-size: 1rem; }
-    .form-row {
-      display: flex; gap: 0.75rem; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center;
-    }
+    .story-section p { color: var(--text-muted); line-height: 1.8; margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .story-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    .meta-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
+
+    /* SUBSCRIBE & FOOTER */
+    .subscribe-section { padding: 6rem 5%; text-align: center; }
+    .form-row { display: flex; gap: 0.75rem; max-width: 480px; margin: 2.5rem auto 0; flex-wrap: wrap; justify-content: center; }
     .form-row input {
-      flex: 1; min-width: 220px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 999px; padding: 0.85rem 1.5rem;
-      color: #fff; font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
-      outline: none; transition: border-color 0.2s;
+      flex: 1; min-width: 220px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px; padding: 0.85rem 1.5rem; color: #fff; outline: none;
     }
-    .form-row input:focus { border-color: var(--electric); }
-    .form-row input::placeholder { color: rgba(255,255,255,0.35); }
     .form-row button {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff; border: none; cursor: pointer;
-      padding: 0.85rem 2rem; border-radius: 999px;
-      font-weight: 600; font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem; transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 8px 24px rgba(26,86,219,0.4);
+      background: linear-gradient(135deg, #167bff, #22d3ff); color: #fff; border: none; cursor: pointer;
+      padding: 0.85rem 2rem; border-radius: 999px; font-weight: 600; box-shadow: 0 8px 30px rgba(22,123,255,0.38);
     }
-    .form-row button:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(26,86,219,0.6); }
-    .success-msg { display: none; color: var(--green); font-size: 0.95rem; margin-top: 1rem; }
- 
-    /* ─── CONTACT / FOOTER ─── */
-    footer {
-      background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 3rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
-    }
-    .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; }
-    .footer-logo span { color: var(--electric); }
-    .footer-links { display: flex; gap: 2rem; }
-    .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--electric); }
+    footer { background: rgba(0,0,0,0.7); border-top: 1px solid rgba(255,255,255,0.05); padding: 3rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
     .contact-btn {
-      background: var(--glass); border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 999px; padding: 0.6rem 1.5rem;
-      color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem;
-      transition: border-color 0.2s, color 0.2s;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .contact-btn:hover { border-color: var(--electric); color: var(--electric); }
- 
-    /* ─── BENEFITS BAR ─── */
-    .benefits-bar {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      padding: 1.5rem 5%;
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem;
-    }
-    .benefit { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; font-weight: 500; }
-    .benefit-icon { font-size: 1.2rem; }
- 
-    /* scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--navy); }
-    ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.3); border-radius: 3px; }
- 
-    @media (max-width: 640px) {
-      .hero { padding: 5rem 5% 3rem; gap: 2.5rem; }
-      .story-section { padding: 2.5rem; }
-      footer { flex-direction: column; text-align: center; }
-      .footer-links { flex-wrap: wrap; justify-content: center; }
+      background: rgba(34,211,255,0.04); border: 1px solid rgba(34,211,255,0.16);
+      border-radius: 999px; padding: 0.6rem 1.5rem; color: rgba(245,247,251,0.82); text-decoration: none; font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
- 
-<!-- BG -->
-<div class="bg-canvas">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="grid-overlay"></div>
-</div>
- 
+<div class="bg-canvas"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="grid-overlay"></div></div>
 <div class="wrapper">
- 
-  <!-- NAV -->
   <nav>
     <div class="logo">Smart<span>Vision</span>Clip</div>
     <div class="badge">🚀 Coming Soon</div>
   </nav>
- 
-  <!-- HERO -->
+
   <section class="hero">
     <div class="hero-text">
       <div class="tag-line"><span></span> Built by a Student. For a Smarter Future.</div>
       <h1>See Better.<br><em>Sit Better.</em><br>Live Better.</h1>
-      <p class="sub">SmartVisionClip is a smart sensor clip that keeps your screen distance and posture in check — preventing eye strain and building healthier habits, without disrupting your workflow.</p>
-      <div class="cta-row">
-        <a href="#notify" class="btn-primary">Get Early Access →</a>
-        <a href="#how" class="btn-ghost">How it Works</a>
-      </div>
+      <p class="sub">SmartVisionClip is a smart sensor clip that keeps your screen distance and posture in check — preventing eye strain and building healthier habits.</p>
+      <div class="cta-row"><a href="#notify" class="btn-primary">Get Early Access →</a> <a href="#how" class="btn-ghost">How it Works</a></div>
     </div>
- 
     <div class="hero-visual">
       <div class="poster-card">
-        <div class="built-badge">🎓 Built by a Student.<br><strong>Designed for a Smarter Future.</strong></div>
-        <div class="poster-top">
-          <div class="eye-logo">👁️</div>
-          <div>
-            <div class="poster-title">Smart<span>Vision</span>Clip</div>
-            <div class="poster-tagline">See Better. Sit Better. Live Better.</div>
-          </div>
-        </div>
+        <div class="poster-top"><div class="eye-logo">👁️</div><div><div class="poster-title">Smart<span>Vision</span>Clip</div></div></div>
         <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:0.5rem;">SMART ALERTS.<br><span style="color:var(--electric)">HEALTHY HABITS.</span></div>
-        <div class="alert-box">
-          <div class="alert-icon">⚠️</div>
-          <div class="alert-text">
-            <strong>Too Close! Move back for healthy eyes</strong>
-            Real-time alert — 38 cm distance detected
-          </div>
-        </div>
-        <div class="feature-pills">
-          <div class="pill">👁 Distance Detection</div>
-          <div class="pill">🪑 Posture Awareness</div>
-          <div class="pill">🔔 Instant Alerts</div>
-          <div class="pill">🔋 Long Battery</div>
-        </div>
+        <div class="alert-box">⚠️ <strong>Too Close!</strong> 38 cm detected</div>
+        <div class="feature-pills"><div class="pill">Distance Detection</div><div class="pill">Posture Awareness</div></div>
       </div>
     </div>
   </section>
- 
-  <!-- BENEFITS BAR -->
-  <div class="benefits-bar">
-    <div class="benefit"><span class="benefit-icon">🛡️</span> Protect Your Eyes</div>
-    <div class="benefit"><span class="benefit-icon">🧠</span> Improve Focus & Productivity</div>
-    <div class="benefit"><span class="benefit-icon">🦴</span> Support Better Posture</div>
-    <div class="benefit"><span class="benefit-icon">🎯</span> Build Healthy Digital Habits</div>
-  </div>
- 
-  <!-- FEATURES -->
-  <section class="section">
-    <div class="section-label">What we do</div>
-    <div class="section-title">Four Features.<br>One Tiny Clip.</div>
-    <p class="section-sub">Everything you need to build healthier screen habits — packed into a lightweight, long-lasting device you clip on and forget about.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feat-icon">👁️</div>
-        <div class="feat-title">Smart Distance Detection</div>
-        <div class="feat-desc">Real-time monitoring alerts you the moment you're too close to the screen, protecting your eyesight automatically.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon">🪑</div>
-        <div class="feat-title">Posture Awareness</div>
-        <div class="feat-desc">Encourages better sitting posture so you stay comfortable during long study or work sessions.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon">🔔</div>
-        <div class="feat-title">Instant Alerts</div>
-        <div class="feat-desc">Gentle light and vibration reminders nudge you back into healthy habits without breaking your concentration.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon">🔋</div>
-        <div class="feat-title">Lightweight & Long-Lasting</div>
-        <div class="feat-desc">Compact design with a long battery life built for all-day use — at school, home, or anywhere you work.</div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- HOW IT WORKS -->
-  <section class="how-section" id="how">
+
+  <section class="section" id="how">
     <div class="section-label">The Process</div>
     <div class="section-title">How it Works</div>
-    <p class="section-sub">Three simple steps — zero behaviour change required from your side.</p>
     <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-body">
-          <div class="step-title">Clip It On</div>
-          <div class="step-desc">Attach the SmartVisionClip to your laptop, monitor bezel, or desk in seconds. No setup needed — it's plug-and-play by design.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-body">
-          <div class="step-title">It Watches & Learns</div>
-          <div class="step-desc">Built-in sensors continuously monitor your distance from the screen and detect your posture in real time, all day long.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-body">
-          <div class="step-title">Get Smart Nudges</div>
-          <div class="step-desc">The moment something is off, you get a gentle vibration or light alert. No loud notifications, no disruption — just a quiet reminder to sit right and see right.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-body">
-          <div class="step-title">Build Lasting Habits</div>
-          <div class="step-desc">Over time, the consistent reminders rewire your behaviour. Less strain, better posture, and stronger eyes — without even thinking about it.</div>
-        </div>
-      </div>
+      <div class="step"><div class="step-num">01</div><div class="step-body"><div class="step-title">Clip It On</div><div class="step-desc">Plug-and-play design for any monitor.</div></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-body"><div class="step-title">It Watches & Learns</div><div class="step-desc">Sensors monitor your posture in real-time.</div></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-body"><div class="step-title">Smart Nudges</div><div class="step-desc">Gentle alerts to sit right.</div></div></div>
     </div>
   </section>
- 
-  <!-- OUR STORY -->
-  <div class="story-section">
-    <div class="story-inner">
-      <div class="section-label">Our Story</div>
-      <h2>A Student Who Noticed a Problem</h2>
-      <p>I'm <strong>Alan George Edwin</strong>, a student at <strong>Hari Sri Vidya Nidhi School, Thrissur</strong>. Like many of my classmates, I was spending hours in front of screens — and started noticing headaches, tired eyes, and poor posture becoming part of everyday life.</p>
-      <p>I looked around and saw that most "solutions" were apps or reminders that were easy to ignore. I wanted something physical, passive, and actually effective. That's how SmartVisionClip was born — a wearable clip that silently works in the background so you can focus on what matters.</p>
-      <p>This is built by a student, for students — and for anyone who deserves to live and work without eye strain holding them back.</p>
-      <div class="story-meta">
-        <div class="meta-item"><span class="meta-icon">👤</span> Alan George Edwin</div>
-        <div class="meta-item"><span class="meta-icon">🏫</span> Hari Sri Vidya Nidhi School</div>
-        <div class="meta-item"><span class="meta-icon">📍</span> Thrissur, Kerala</div>
-      </div>
-    </div>
-  </div>
- 
-  <!-- EMAIL SUBSCRIBE -->
+
   <section class="subscribe-section" id="notify">
-    <div class="section-label">Stay Updated</div>
-    <h2>Be First to Know<br>When We Launch</h2>
-    <p>Sign up now to get early access, exclusive updates, and a special launch offer — straight to your inbox.</p>
-    <div class="form-row">
-      <input type="email" id="emailInput" placeholder="your@email.com" />
-      <button onclick="handleSubscribe()">Notify Me</button>
-    </div>
-    <div class="success-msg" id="successMsg">🎉 You're on the list! We'll be in touch.</div>
+    <h2>Be First to Know</h2>
+    <div class="form-row"><input type="email" placeholder="your@email.com" /><button>Notify Me</button></div>
   </section>
- 
-  <!-- FOOTER / CONTACT -->
+
   <footer>
-    <div class="footer-logo">Smart<span>Vision</span>Clip</div>
-    <div class="footer-links">
-      <a href="#how">How it Works</a>
-      <a href="#notify">Early Access</a>
-    </div>
-    <a href="tel:9446377292" class="contact-btn">📞 Contact Us: 9446377292</a>
+    <div class="logo">Smart<span>Vision</span>Clip</div>
+    <a href="tel:9446377292" class="contact-btn">📞 Contact: 9446377292</a>
   </footer>
- 
 </div>
- 
-<script>
-  function handleSubscribe() {
-    const input = document.getElementById('emailInput');
-    const msg = document.getElementById('successMsg');
-    if (input.value && input.value.includes('@')) {
-      msg.style.display = 'block';
-      input.value = '';
-      setTimeout(() => { msg.style.display = 'none'; }, 4000);
-    } else {
-      input.style.borderColor = '#f87171';
-      setTimeout(() => { input.style.borderColor = ''; }, 1500);
-    }
-  }
- 
-  // Staggered animation for feature cards
-  const cards = document.querySelectorAll('.feature-card');
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        e.target.style.animation = `fadeUp 0.5s ${i * 0.1}s ease both`;
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  cards.forEach(c => { c.style.opacity = '0'; obs.observe(c); });
- 
-  // Steps
-  const steps = document.querySelectorAll('.step');
-  const obs2 = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        e.target.style.animation = `fadeUp 0.5s ${i * 0.12}s ease both`;
-        e.target.style.opacity = '1';
-        obs2.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  steps.forEach(s => { s.style.opacity = '0'; obs2.observe(s); });
-</script>
- 
 </body>
-</html>
+</html>"""
+
+with open("output/index.html", "w") as f:
+    f.write(html_content)
